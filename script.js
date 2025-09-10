@@ -9,6 +9,7 @@ const wheistFT = document.querySelector('.js-wheistFT');
 const wheistIN = document.querySelector('.js-wheistIN');
 maleCheckbox.checked = true;
 const result = document.querySelector('.js-result');
+const calcContainer = document.querySelector('.js-inputs-container');
 
 heightFT.value = 5;
 heightIN.value = 9;
@@ -28,19 +29,27 @@ function checkGender(){
 }
 
 femaleCheckbox.addEventListener('change', () => {
-    maleCheckbox.checked = false;
-    checkGender();
+  maleCheckbox.checked = false;
+  checkGender();
+  calcContainer.innerHTML += `
+  <div class="input-container js-hip-container">
+      <p>Hip</p>
+      <input class="js-hipFT" type="number" placeholder="feet">
+      <input class="js-hipIN" type="number" placeholder="inches">
+    </div>
+  `;
 });
 maleCheckbox.addEventListener('change', () => {
     femaleCheckbox.checked = false;
     checkGender();
+    document.querySelector('.js-hip-container').remove();
 });
 
 calcualteBtn.addEventListener('click', () => {
   const height = Number(heightFT.value) * 12 + Number(heightIN.value);
   const neck = Number(neckFT.value * 12) + Number(neckIN.value);
   const wheist = Number(wheistFT.value * 12) + Number(wheistIN.value);
-  if(checkGender){
+  if(checkGender()){
     result.innerHTML = bfpMaleUSC(wheist, neck, height);
   }
   heightFT.value = null;
@@ -50,6 +59,8 @@ calcualteBtn.addEventListener('click', () => {
   wheistFT.value = null;
   wheistIN.value = null;
 });
+
+
 
 
 
@@ -120,4 +131,5 @@ function bfpFemaleMetric(waist, hip, neck, height) {
 
 
 //console.log(bfpFemaleUSC(26, 38, 12.5, 63));
+
 //console.log(bfpMaleUSC(28, 14, 69));
