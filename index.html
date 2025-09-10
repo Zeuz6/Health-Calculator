@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Fitness Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div>
+      <button class="js-usUnBtn">US units</button>
+      <button class="js-metUnBtn">Metric Units</button>
+    </div>
+    <div class="calc-container">
+      <div class="input-container">
+        <p>Gender</p>
+        <input type="radio" class="js-male-ckeckbox">
+        <p>Male</p>
+        <input type="radio" class="js-female-ckeckbox">
+        <p>Female</p>
+      </div>
+      <div class="input-container">
+        <p>Height</p>
+        <input class="js-heightFT" type="number" placeholder="feet">
+        <input class="js-heightIN" type="number" placeholder="inches">
+      </div>
+      <div class="input-container">
+        <p>Neck</p>
+        <input class="js-neckFT" type="number" placeholder="feet">
+        <input class="js-neckIN" type="number" placeholder="inches">
+      </div>
+      <div class="input-container">
+        <p>Wheist</p>
+        <input class="js-wheistFT" type="number" placeholder="feet">
+        <input class="js-wheistIN" type="number" placeholder="inches">
+      </div>
+      <button class="js-calculate">Calculate</button>
+    </div>
+    <div class="result js-result"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

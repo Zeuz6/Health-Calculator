@@ -1,0 +1,6 @@
+.calc-container{
+  border: 1px solid black;
+}
+.input-container{
+  display: flex;
+}
